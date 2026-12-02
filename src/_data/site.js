@@ -29,7 +29,7 @@ export default {
   // Contact form: free access key from https://web3forms.com (sign up with the
   // inbox that should receive enquiries). Until it is set, the form tells
   // visitors to call or email instead of sending.
-  // TODO: paste the Web3Forms access key here.
-  web3formsKey: "",
+  // This key is public by design (it ships in the page); it only allows sending to the inbox above.
+  web3formsKey: "115bf8d5-6c01-4ab6-9292-54a4f2439368",
   analyticsToken: "733f49c34862458293d08e835ed3fc3a",
 };
