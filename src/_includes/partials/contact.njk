@@ -9,8 +9,8 @@
           <div class="c-row"><span class="tile">{{ icon("phone") }}</span><div><strong>Phone</strong><a href="{{ site.phoneHref }}">{{ site.phone }}</a></div></div>
           <div class="c-row"><span class="tile">{{ icon("mail") }}</span><div><strong>Email</strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
           <div class="c-row"><span class="tile">{{ icon("pin") }}</span><div><strong>Office</strong><a href="{{ site.mapsUrl }}" target="_blank" rel="noopener">{{ site.address.full }}</a></div></div>
+          <div class="c-row"><span class="tile">{{ icon("clock") }}</span><div><strong>Hours</strong>{%- for h in site.hoursText %}<span class="hrs">{{ h.days | safe }}: {{ h.time }}</span>{%- endfor %}</div></div>
         </address>
-        <!-- TODO: add office hours here (and site.hours in src/_data/site.js) once confirmed -->
       </div>
       <div class="form-card rv rv-r">
         <h3>Tell Us What You Need</h3>

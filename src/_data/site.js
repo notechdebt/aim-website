@@ -20,8 +20,12 @@ export default {
   areas: ["Astoria", "Long Island City", "Sunnyside", "Woodside", "Jackson Heights"],
   ogImage: "/images/og-image.jpg",
   portrait: "/images/anila-gjika-accountant-astoria.webp",
-  // TODO: opening hours, e.g. [{ days: ["Monday", "Tuesday"], opens: "09:00", closes: "18:00" }]
-  hours: [],
+  // Opening hours: `hours` feeds the structured data, `hoursText` is what the page shows.
+  hours: [{ days: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "18:00" }],
+  hoursText: [
+    { days: "Mon, Wed – Sat", time: "10:00 AM – 6:00 PM" },
+    { days: "Tue &amp; Sun", time: "Closed" },
+  ],
   // TODO: Google Business Profile, Yelp, Facebook URLs
   sameAs: [],
   year: new Date().getFullYear(),

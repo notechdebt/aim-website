@@ -35,6 +35,7 @@
             <li>{{ icon("phone") }}<a href="{{ site.phoneHref }}">{{ site.phone }}</a></li>
             <li>{{ icon("mail") }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
             <li>{{ icon("pin") }}<a href="{{ site.mapsUrl }}" target="_blank" rel="noopener">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.region }} {{ site.address.zip }}</a></li>
+            <li>{{ icon("clock") }}<span>{%- for h in site.hoursText %}{{ h.days | safe }}: {{ h.time }}{% if not loop.last %}<br>{% endif %}{%- endfor %}</span></li>
           </ul>
         </address>
       </div>
