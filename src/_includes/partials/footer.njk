@@ -1,23 +1,48 @@
-<footer>
-  <div class="wrap foot-cols">
-    <div>
-      <p class="foot-name">{{ site.name }}</p>
-      <address>
-        {{ site.address.full }}<br>
-        <a href="{{ site.phoneHref }}">{{ site.phone }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </address>
+{%- from "partials/icons.njk" import icon -%}
+{%- set base = "" if page.url == "/" else "/" -%}
+<footer class="foot gradient-navy">
+  <div class="container section">
+    <div class="foot-cols">
+      <div>
+        <a class="logo" href="/" aria-label="AIM Business Inc, home">
+          <b>AIM<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 34 C 30 14, 62 6, 98 8" stroke="#D99726" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></b>
+          <small>Business Inc</small>
+        </a>
+        <p>{{ site.tagline }}</p>
+      </div>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          {%- for s in services %}
+          <li><a href="{{ s.url }}">{{ s.title | safe }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="{{ base }}#about">About Us</a></li>
+          <li><a href="{{ base }}#process">How We Work</a></li>
+          <li><a href="{{ base }}#testimonials">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <address>
+          <ul class="c-list">
+            <li>{{ icon("phone") }}<a href="{{ site.phoneHref }}">{{ site.phone }}</a></li>
+            <li>{{ icon("mail") }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li>{{ icon("pin") }}<a href="{{ site.mapsUrl }}" target="_blank" rel="noopener">{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.region }} {{ site.address.zip }}</a></li>
+            <li>{{ icon("clock") }}<span>{%- for h in site.hoursText %}{{ h.days | safe }}: {{ h.time }}{% if not loop.last %}<br>{% endif %}{%- endfor %}</span></li>
+          </ul>
+        </address>
+      </div>
     </div>
-    <nav aria-label="Services">
-      <p class="foot-name">Services</p>
-      <ul>
-        {%- for s in services %}
-        <li><a href="{{ s.url }}">{{ s.title | safe }}</a></li>
-        {%- endfor %}
-      </ul>
-    </nav>
-  </div>
-  <div class="wrap foot-base">
-    <span>© {{ site.year }} {{ site.name }}</span>
-    <a class="backtop" href="#top">Back to top</a>
+    <div class="foot-base">
+      <span>© {{ site.year }} {{ site.name }}. All rights reserved.</span>
+      <a href="#top">Back to top</a>
+    </div>
   </div>
 </footer>

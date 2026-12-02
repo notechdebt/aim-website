@@ -1,12 +1,42 @@
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">{{ contactTitle or "Let's get your finances in order." }}</h2>
-      <p class="sub">{{ contactSub or "Request a personalized quote for accounting, tax or notary services. Call, write or visit us in Astoria." }}</p>
-      <address class="rows">
-        <a class="row" href="{{ site.phoneHref }}"><small>Call</small><span>{{ site.phone }}</span></a>
-        <a class="row" href="mailto:{{ site.email }}"><small>Email</small><span>{{ site.email }}</span></a>
-        <a class="row" href="{{ site.mapsUrl }}" target="_blank" rel="noopener"><small>Visit</small><span>{{ site.address.full }}</span></a>
-      </address>
-      <!-- TODO: add office hours here (and site.hours in src/_data/site.js) once confirmed -->
+{%- from "partials/icons.njk" import icon -%}
+  <section class="section contact bg-secondary" id="contact" aria-labelledby="contact-title">
+    <div class="container two">
+      <div class="rv rv-l">
+        <span class="eyebrow">Contact Us</span>
+        <h2 class="h2" id="contact-title">{{ contactTitle or "Request a Consultation" }}</h2>
+        <p class="lead">{{ contactSub or "Tell us what you need help with: tax returns, bookkeeping, a new business or a document to notarize. Call, write or visit us in Astoria, and we'll get back to you promptly." }}</p>
+        <address class="c-rows">
+          <div class="c-row"><span class="tile">{{ icon("phone") }}</span><div><strong>Phone</strong><a href="{{ site.phoneHref }}">{{ site.phone }}</a></div></div>
+          <div class="c-row"><span class="tile">{{ icon("mail") }}</span><div><strong>Email</strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></div>
+          <div class="c-row"><span class="tile">{{ icon("pin") }}</span><div><strong>Office</strong><a href="{{ site.mapsUrl }}" target="_blank" rel="noopener">{{ site.address.full }}</a></div></div>
+          <div class="c-row"><span class="tile">{{ icon("clock") }}</span><div><strong>Hours</strong>{%- for h in site.hoursText %}<span class="hrs">{{ h.days | safe }}: {{ h.time }}</span>{%- endfor %}</div></div>
+        </address>
+      </div>
+      <div class="form-card rv rv-r">
+        <h3>Tell Us What You Need</h3>
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-key="{{ site.web3formsKey }}">
+          <input type="hidden" name="access_key" value="{{ site.web3formsKey }}">
+          <input type="hidden" name="subject" value="New enquiry from aimbusinessinc.com">
+          <input type="hidden" name="from_name" value="AIM Business Inc website">
+          <input type="checkbox" name="botcheck" hidden>
+          <div class="row2">
+            <div class="field"><label for="f-name">Full Name *</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required></div>
+            <div class="field"><label for="f-email">Email Address *</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
+            <div class="field"><label for="f-company">Company / Business</label><input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Your business (optional)"></div>
+          </div>
+          <div class="field"><label for="f-msg">How Can We Help? *</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us a little about your situation: a tax return, bookkeeping, starting a business, a document to notarize…" required></textarea></div>
+          <div class="form-msg err" id="formErr" role="alert">{{ icon("alert") }}<span>Sorry, your message could not be sent. Please call <a href="{{ site.phoneHref }}">{{ site.phone }}</a> or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</span></div>
+          <button class="btn btn-gold btn-lg btn-block" type="submit">Submit Inquiry {{ icon("send") }}</button>
+          <p class="note">All enquiries are confidential. We'll only use your details to respond to you.</p>
+        </form>
+        <div class="thanks" id="formThanks" hidden>
+          <div class="ok">{{ icon("check") }}</div>
+          <h4>Thank you!</h4>
+          <p>We've received your message and will get back to you shortly.</p>
+        </div>
+      </div>
     </div>
   </section>

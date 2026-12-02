@@ -20,10 +20,20 @@ export default {
   areas: ["Astoria", "Long Island City", "Sunnyside", "Woodside", "Jackson Heights"],
   ogImage: "/images/og-image.jpg",
   portrait: "/images/anila-gjika-accountant-astoria.webp",
-  // TODO: opening hours, e.g. [{ days: ["Monday", "Tuesday"], opens: "09:00", closes: "18:00" }]
-  hours: [],
+  // Opening hours: `hours` feeds the structured data, `hoursText` is what the page shows.
+  hours: [{ days: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "18:00" }],
+  hoursText: [
+    { days: "Mon, Wed – Sat", time: "10:00 AM – 6:00 PM" },
+    { days: "Tue &amp; Sun", time: "Closed" },
+  ],
   // TODO: Google Business Profile, Yelp, Facebook URLs
   sameAs: [],
   year: new Date().getFullYear(),
+  tagline: "Accounting, tax preparation, payroll, business formation and notary services for individuals and businesses in Astoria, Queens.",
+  // Contact form: free access key from https://web3forms.com (sign up with the
+  // inbox that should receive enquiries). Until it is set, the form tells
+  // visitors to call or email instead of sending.
+  // This key is public by design (it ships in the page); it only allows sending to the inbox above.
+  web3formsKey: "115bf8d5-6c01-4ab6-9292-54a4f2439368",
   analyticsToken: "733f49c34862458293d08e835ed3fc3a",
 };

@@ -11,16 +11,18 @@ eleventyExcludeFromCollections: true
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <style>
-@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/bodoni-moda-latin.woff2) format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/hanken-grotesk-latin.woff2) format("woff2")}
-:root{--midnight:#0F1B2D;--brass:#C3A06A;--on-dark:#F2F4F7;--on-dark-2:#A8B3C4}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--midnight);color:var(--on-dark);font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:2rem 1.25rem;box-sizing:border-box}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-display-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2")}
+:root{--navy-700:#272A30;--navy-900:#0F1114;--gold:#D99726;--gold-600:#BB781B}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy-700),var(--navy-900));color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.5;padding:2rem 1.25rem;box-sizing:border-box}
 main{max-width:34rem}
-h1{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 1rem}
-p{color:var(--on-dark-2);margin:0 0 2rem}
-a{display:inline-flex;padding:.9rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;margin:0 .6rem .6rem 0}
-.a1{background:var(--brass);color:var(--midnight)}
-.a2{border:1px solid rgba(255,255,255,.2);color:var(--on-dark)}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(2.25rem,6vw,3.5rem);line-height:1.2;margin:0 0 1rem}
+p{color:rgba(255,255,255,.8);margin:0 0 2rem}
+a{display:inline-flex;align-items:center;height:2.75rem;padding:0 2rem;border-radius:.375rem;font-weight:600;font-size:.95rem;text-decoration:none;margin:0 .6rem .6rem 0}
+.a1{background:var(--gold);color:#141414}
+.a1:hover{background:var(--gold-600)}
+.a2{border:2px solid rgba(255,255,255,.8);color:#fff}
+.a2:hover{background:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>

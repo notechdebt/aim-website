@@ -3,6 +3,7 @@
 export default [
   {
     group: "Tax",
+    icon: "file-text",
     title: "Tax preparation",
     url: "/tax-preparation/",
     blurb: "Personal, self-employed, business and nonprofit returns, tax planning and sales tax.",
@@ -15,6 +16,7 @@ export default [
   },
   {
     group: "Business",
+    icon: "building",
     title: "Business formation",
     url: "/business-formation/",
     blurb: "LLCs, corporations and nonprofits, with your EIN, state filings and licenses.",
@@ -28,6 +30,7 @@ export default [
   },
   {
     group: "Accounting",
+    icon: "calculator",
     title: "Bookkeeping &amp; payroll",
     url: "/bookkeeping-payroll/",
     blurb: "Monthly books, payroll and the financial reports that keep you on track.",
@@ -41,6 +44,7 @@ export default [
   },
   {
     group: "Notary",
+    icon: "stamp",
     title: "Notary &amp; apostille",
     url: "/notary-apostille/",
     blurb: "Notarization, power of attorney and help with apostilles for documents going abroad.",
