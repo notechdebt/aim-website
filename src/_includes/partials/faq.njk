@@ -1,12 +1,14 @@
-  <section class="faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div>
-        <h2 id="faq-title">{{ faqTitle | safe }}</h2>
-        <p class="intro">Anything else? Give us a call and we'll walk you through it.</p>
+{%- from "partials/icons.njk" import icon -%}
+  <section class="section faq {{ faqBg }}" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="rv rv-l">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="h2" id="faq-title">{{ faqTitle | safe }}</h2>
+        <p class="intro">Anything else? Call <a href="{{ site.phoneHref }}">{{ site.phone }}</a> and we'll walk you through it.</p>
       </div>
-      <div class="qa">
+      <div class="qa rv rv-r">
         {%- for f in faq %}
-        <details><summary>{{ f.q | safe }}<span class="plus"></span></summary>
+        <details><summary>{{ f.q | safe }}{{ icon("chevron") }}</summary>
           <div class="ans"><p>{{ f.a | safe }}</p></div></details>
         {%- endfor %}
       </div>

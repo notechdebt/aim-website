@@ -25,5 +25,11 @@ export default {
   // TODO: Google Business Profile, Yelp, Facebook URLs
   sameAs: [],
   year: new Date().getFullYear(),
+  tagline: "Accounting, tax preparation, payroll, business formation and notary services for individuals and businesses in Astoria, Queens.",
+  // Contact form: free access key from https://web3forms.com (sign up with the
+  // inbox that should receive enquiries). Until it is set, the form tells
+  // visitors to call or email instead of sending.
+  // TODO: paste the Web3Forms access key here.
+  web3formsKey: "",
   analyticsToken: "733f49c34862458293d08e835ed3fc3a",
 };

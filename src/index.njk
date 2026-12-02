@@ -25,122 +25,153 @@ faq:
   - q: "How do I schedule a consultation?"
     a: "Call <a href=\"tel:+19175844604\">(917) 584-4604</a> or email <a href=\"mailto:aimbusinessinc@aol.com\">aimbusinessinc@aol.com</a> and we'll find a time that works for you."
 ---
+{%- from "partials/icons.njk" import icon -%}
   <section class="hero" id="hero">
-    <div class="wrap">
-      <div>
-        <h1>Accountant, tax preparer &amp; notary in Astoria, Queens</h1>
-        <p class="headline">
-          <span class="ln"><span>Simplify</span></span>
-          <span class="ln"><span>your finances</span></span>
-          <span class="ln"><span>with trusted</span></span>
-          <span class="ln"><span>expertise.</span></span>
-        </p>
-        <p class="lede">Accounting, IRS tax preparation, payroll, business formation and notary services for individuals and businesses, from our office on Steinway Street in Astoria, Queens.</p>
-        <div class="actions">
-          <a class="btn btn-brass" href="{{ site.phoneHref }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-            Book a consultation
-          </a>
-          <a class="btn btn-ghost" href="#services">Explore services</a>
+{% include "partials/hero-bg.njk" %}
+    <div class="container hero-inner">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="badge">{{ icon("pin") }}<span>Steinway Street · Astoria, Queens</span></div>
+          <h1>Accountant, tax preparer &amp; notary in Astoria, Queens</h1>
+          <p class="lede">Simplify your finances with trusted expertise. Accounting, IRS tax preparation, payroll, business formation and notary services for individuals and businesses.</p>
+          <div class="actions">
+            <a class="btn btn-gold btn-lg" href="#contact">Request Consultation {{ icon("arrow") }}</a>
+            <a class="btn btn-outline-light btn-lg" href="#services">Our Services</a>
+          </div>
+          <ul class="stats">
+            <li><b>12</b><span>Services under one roof</span></li>
+            <li><b>Notary</b><span>Public &amp; apostille</span></li>
+            <li><b>Astoria</b><span>Steinway Street, Queens</span></li>
+          </ul>
+        </div>
+        <div class="hero-aside">
+          <div class="hero-card">
+            <ul>
+              {%- for s in services %}
+              <li><span class="tile">{{ icon(s.icon) }}</span><div><strong>{{ s.title | safe }}</strong><p>{{ s.blurb }}</p></div></li>
+              {%- endfor %}
+            </ul>
+          </div>
+          <div class="deco deco-a"></div>
+          <div class="deco deco-b"></div>
         </div>
       </div>
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <defs>
-            <path id="ringPath" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
-            <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#E9D3A2"/><stop offset=".5" stop-color="#C3A06A"/><stop offset="1" stop-color="#9C7A45"/>
-            </linearGradient>
-          </defs>
-          <circle class="draw" pathLength="1" cx="200" cy="200" r="192" fill="none" stroke="url(#brassGrad)" stroke-width="1.4" transform="rotate(-90 200 200)"/>
-          <circle class="draw d2" pathLength="1" cx="200" cy="200" r="182" fill="none" stroke="#C3A06A" stroke-opacity=".55" stroke-width=".8" transform="rotate(90 200 200)"/>
-          <circle class="fade" cx="200" cy="200" r="126" fill="none" stroke="#C3A06A" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1 5"/>
-          <circle class="draw d3" pathLength="1" cx="200" cy="200" r="116" fill="rgba(195,160,106,.04)" stroke="url(#brassGrad)" stroke-width="1.2" transform="rotate(-90 200 200)"/>
-          <g class="fade"><g class="ring-text">
-            <text font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#E2C893" letter-spacing="5">
-              <textPath href="#ringPath" textLength="930" lengthAdjust="spacing">AIM BUSINESS INC ✦ ACCOUNTING ✦ TAX ✦ NOTARY ✦ ASTORIA, NEW YORK ✦</textPath>
-            </text>
-          </g></g>
-          <text class="fade" x="200" y="228" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-weight="700" font-size="84" fill="#F2F4F7" letter-spacing="2">AIM</text>
-          <path class="draw d4" pathLength="1" d="M112 222 C 160 176, 226 156, 298 160" fill="none" stroke="url(#brassGrad)" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      </div>
     </div>
-    <div class="hero-foot">
-      <div class="wrap">
-        <span>{{ site.address.full }}</span>
-        <a href="{{ site.phoneHref }}">{{ site.phone }}</a>
-      </div>
-    </div>
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none"><path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#FAFAFA"/></svg></div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div>
-        <h2 id="about-title">Accuracy, integrity and personal support in every file we handle.</h2>
-        <p>At AIM Business Inc we deliver accounting, notary and tax preparation services with a focus on professionalism and reliability, so our clients reach financial confidence and peace of mind.</p>
-        <p>From a yearly tax return to forming a new company, individuals and businesses come to our Steinway Street office for one trusted point of contact.</p>
-        <p>We're in the heart of Astoria, Queens, a short trip from Long Island City, Sunnyside, Woodside and Jackson Heights.</p>
-      </div>
-      <div class="anila">
-        <figure class="portrait" id="portrait">
-          <div class="ph"><img src="{{ site.portrait }}" alt="Anila Gjika, accountant at AIM Business Inc in Astoria, NY" width="520" height="520" loading="lazy" decoding="async"></div>
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1" transform="rotate(-90 50 50)"/></svg>
-        </figure>
-        <h3 class="name">Anila Gjika</h3>
-        <!-- TODO: name the exact credential (CPA, EA, PTIN, NYS notary commission) -->
-        <div class="role">Certified Accountant</div>
-        <p>Anila brings extensive expertise in accounting, tax preparation and notary services.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services" aria-labelledby="svc-title">
-    <div class="wrap">
-      <div class="services-head">
-        <h2 id="svc-title">Tax, accounting &amp; notary services</h2>
-        <p>Twelve services under one roof in Astoria, delivered with precision and care.</p>
-      </div>
-      {% for s in services %}
-      <div class="group">
-        <div class="group-head">
-          <h3>{{ s.group }}</h3>
-          <a class="more" href="{{ s.url }}">{{ s.more | safe }} <span aria-hidden="true">→</span></a>
-        </div>
-        <ul class="svc">
-          {%- for i in s.items %}
-          <li><h4>{{ i.name | safe }}</h4><p>{{ i.desc | safe }}</p></li>
-          {%- endfor %}
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="container two">
+      <div class="copy rv rv-l">
+        <span class="eyebrow">About Us</span>
+        <h2 class="h2" id="about-title">Accuracy, integrity and personal support in every file we handle.</h2>
+        <p class="lead">At AIM Business Inc we deliver accounting, notary and tax preparation services with a focus on professionalism and reliability, so our clients reach financial confidence and peace of mind.</p>
+        <p class="muted">From a yearly tax return to forming a new company, individuals and businesses come to our Steinway Street office for one trusted point of contact.</p>
+        <ul class="checks">
+          <li>{{ icon("check") }}<span>Accounting, bookkeeping &amp; payroll</span></li>
+          <li>{{ icon("check") }}<span>IRS tax preparation for individuals, businesses &amp; nonprofits</span></li>
+          <li>{{ icon("check") }}<span>Business formation for LLCs, corporations &amp; nonprofits</span></li>
+          <li>{{ icon("check") }}<span>Notary public, power of attorney &amp; apostille</span></li>
         </ul>
+        <div class="callout">
+          {{ icon("award") }}
+          <div>
+            <h3>Certified Accountant</h3>
+            <p>Anila Gjika brings extensive expertise in accounting, tax preparation and notary services, and works with clients personally from the first call to the final filing.</p>
+          </div>
+        </div>
       </div>
-      {%- endfor %}
+      <div class="stack rv rv-r">
+        <figure class="portrait">
+          <img src="{{ site.portrait }}" alt="Anila Gjika, certified accountant at AIM Business Inc in Astoria" width="520" height="520" loading="lazy" decoding="async">
+          <figcaption><strong>Anila Gjika</strong><span>Certified Accountant</span></figcaption>
+        </figure>
+        <div class="panel">
+          <h3>Precise, Reliable, Personal</h3>
+          <p>Whether it's your annual return, monthly books, payroll or a document that needs notarizing, every file gets the same careful attention, and you always know who is handling it.</p>
+        </div>
+        <div class="panel-dark">
+          <h3>In the Heart of Astoria</h3>
+          <p>We're on Steinway Street in Astoria, Queens, a short trip from Long Island City, Sunnyside, Woodside and Jackson Heights. <a href="{{ site.mapsUrl }}" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="words" id="testimonials" aria-labelledby="rv-title">
-    <div class="wrap">
-      <h2 id="rv-title">Client words</h2>
-      <div>
-        <!-- TODO: replace with real client reviews before launch -->
-        <div class="stage" aria-live="polite">
-          <figure class="quote on">
-            <blockquote>Anila and her team made a complex tax situation effortless for me. Highly recommend their services.</blockquote>
-            <figcaption>Small business owner</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote>The professionalism and accuracy of their work exceeded all my expectations.</blockquote>
-            <figcaption>Freelance consultant</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote>Completely satisfied with the attention to detail and expertise they brought to my tax preparation.</blockquote>
-            <figcaption>Real estate agent</figcaption>
-          </figure>
+  <section class="section bg-secondary" id="services" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="head-center rv">
+        <span class="eyebrow">Our Services</span>
+        <h2 class="h2" id="svc-title">Tax, accounting &amp; notary services</h2>
+        <p class="lead">Twelve services under one roof in Astoria, delivered with precision and care.</p>
+      </div>
+      <div class="svc-grid">
+        {%- for s in services %}
+        <article class="svc-card rv">
+          <div class="svc-icon gradient-navy">{{ icon(s.icon) }}</div>
+          <h3>{{ s.title | safe }}</h3>
+          <p>{{ s.blurb }}</p>
+          <ul class="dots">
+            {%- for i in s.items %}
+            <li>{{ i.name | safe }}</li>
+            {%- endfor %}
+          </ul>
+          <a class="arrow-link" href="{{ s.url }}">Learn more<span class="sr-only"> about {{ s.more | safe }}</span> {{ icon("arrow") }}</a>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="proc-title">
+    <div class="container">
+      <div class="head-center rv">
+        <span class="eyebrow">Our Process</span>
+        <h2 class="h2" id="proc-title">How We Work</h2>
+        <p class="lead">Simple, personal and on time. Whether it's a tax return, your books or a new company, every engagement follows the same clear steps.</p>
+      </div>
+      <div class="steps-wrap">
+        <div class="steps-line" aria-hidden="true"></div>
+        <ol class="steps">
+          <li class="step rv"><div class="step-icon"><span class="t gradient-navy">{{ icon("phone") }}</span><span class="step-num" aria-hidden="true">1</span></div><h3>Call or visit</h3><p>Call {{ site.phone }} or stop by our Steinway Street office. We'll tell you exactly what to bring for your situation.</p></li>
+          <li class="step rv"><div class="step-icon"><span class="t gradient-navy">{{ icon("clipboard") }}</span><span class="step-num" aria-hidden="true">2</span></div><h3>Bring your documents</h3><p>W-2s, 1099s, business records or the papers to be notarized. Missing something? We'll help you figure out what's needed.</p></li>
+          <li class="step rv"><div class="step-icon"><span class="t gradient-navy">{{ icon("file-check") }}</span><span class="step-num" aria-hidden="true">3</span></div><h3>We prepare &amp; review</h3><p>We review everything carefully, look for the deductions and credits you qualify for, and go over the results with you before anything is filed.</p></li>
+          <li class="step rv"><div class="step-icon"><span class="t gradient-navy">{{ icon("shield") }}</span><span class="step-num" aria-hidden="true">4</span></div><h3>File &amp; plan ahead</h3><p>Your filing goes in on time, and we note anything to adjust for next year, such as withholding or estimated payments.</p></li>
+        </ol>
+      </div>
+      <div class="banner rv">
+        <div class="banner-copy">
+          <h3>Accuracy. Integrity. Personal Support.</h3>
+          <p>From a yearly tax return to forming a new company, AIM Business Inc is one trusted point of contact for individuals and businesses in Astoria, Queens.</p>
+          <a class="btn btn-gold btn-lg" href="#contact">Book a consultation {{ icon("arrow") }}</a>
         </div>
-        <div class="controls">
-          <button type="button" id="prev" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" id="next" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          <span class="count" id="count">1 / 3</span>
-        </div>
+        <div class="banner-img"><img src="/images/process-signing.webp" alt="A client signing documents at a desk" width="1000" height="668" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-secondary" id="testimonials" aria-labelledby="rv-title">
+    <div class="container">
+      <div class="head-center rv">
+        <span class="eyebrow">Testimonials</span>
+        <h2 class="h2" id="rv-title">What Our Clients Say</h2>
+        <p class="lead">Individuals and business owners across Astoria trust us with their taxes, books and documents.</p>
+      </div>
+      <!-- TODO: replace with real client reviews before launch -->
+      <div class="tm-grid">
+        {%- set reviews = [
+          { q: "Anila and her team made a complex tax situation effortless for me. Highly recommend their services.", who: "Small business owner" },
+          { q: "The professionalism and accuracy of their work exceeded all my expectations.", who: "Freelance consultant" },
+          { q: "Completely satisfied with the attention to detail and expertise they brought to my tax preparation.", who: "Real estate agent" }
+        ] %}
+        {%- for r in reviews %}
+        <figure class="tm rv">
+          <div class="tm-badge gradient-gold">{{ icon("quote") }}</div>
+          <div class="stars" role="img" aria-label="5 out of 5 stars">{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}{{ icon("star") }}</div>
+          <blockquote>“{{ r.q }}”</blockquote>
+          <figcaption><strong>{{ r.who }}</strong><span>AIM Business Inc client</span></figcaption>
+        </figure>
+        {%- endfor %}
       </div>
     </div>
   </section>

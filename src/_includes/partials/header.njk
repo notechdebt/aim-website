@@ -1,18 +1,35 @@
+{%- from "partials/icons.njk" import icon -%}
+{%- set base = "" if page.url == "/" else "/" -%}
 <header class="top" id="hdr">
-  <div class="wrap">
+  <div class="container bar">
     {% if page.url == "/" %}<a class="logo" href="#top" aria-label="AIM Business Inc, back to top">{% else %}<a class="logo" href="/" aria-label="AIM Business Inc, home">{% endif %}
-      <b>AIM<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 34 C 30 14, 62 6, 98 8" stroke="#C3A06A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></b>
+      <b>AIM<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 34 C 30 14, 62 6, 98 8" stroke="#D99726" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></b>
       <small>Business Inc</small>
     </a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i></button>
-    <nav class="nav" id="nav" aria-label="Main">
-      {%- set base = "" if page.url == "/" else "/" %}
+    <nav class="nav" aria-label="Main">
       <a href="{{ base }}#about">About</a>
       <a href="{{ base }}#services">Services</a>
+      <a href="{{ base }}#process">How We Work</a>
       <a href="{{ base }}#testimonials">Testimonials</a>
-      <a href="{{ base }}#faq">FAQ</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="cta" href="{{ site.phoneHref }}">Call {{ site.phone }}</a>
     </nav>
+    <div class="hdr-cta">
+      <a class="hdr-phone" href="{{ site.phoneHref }}" aria-label="Call {{ site.phone }}">{{ icon("phone") }}<span>{{ site.phone }}</span></a>
+      <a class="btn btn-light" href="#contact">Request Consultation</a>
+      <a class="btn btn-gold" href="#contact">Request Consultation</a>
+    </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">{{ icon("menu", "ico i-open") }}{{ icon("close", "ico i-close") }}</button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <div class="container">
+      <a href="{{ base }}#about">About</a>
+      <a href="{{ base }}#services">Services</a>
+      <a href="{{ base }}#process">How We Work</a>
+      <a href="{{ base }}#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold" href="#contact">Request Consultation</a>
+    </div>
+  </nav>
 </header>
